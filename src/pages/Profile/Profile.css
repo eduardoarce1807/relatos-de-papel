@@ -1,0 +1,34 @@
+.profile { padding-top: 2rem; }
+.profile__cart-banner {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.25rem; margin-bottom: 2rem;
+  border-radius: var(--radius); background: var(--ink); color: var(--paper); animation: fadeIn 0.5s var(--ease);
+}
+.profile__cart-banner span { flex: 1; }
+.profile__hero { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.profile__avatar {
+  width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--paper);
+  background: conic-gradient(from 200deg, var(--wine), var(--gold), var(--forest), var(--wine));
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 7px var(--border);
+}
+.profile__identity { flex: 1; min-width: 220px; }
+.profile__identity h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0.25rem 0; }
+.profile__identity p { margin: 0; color: var(--ink-soft); }
+.profile__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2rem 0; }
+.stat { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; border-top: 4px solid var(--wine); }
+.stat:nth-child(2) { border-top-color: var(--gold); }
+.stat:nth-child(3) { border-top-color: var(--forest); }
+.stat__value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+.stat__label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); }
+.profile__grid { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; align-items: start; }
+.profile__data { padding: 1.5rem; }
+.profile__data dl { margin: 0; display: grid; gap: 0.9rem; }
+.profile__data dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); }
+.profile__data dd { margin: 0.1rem 0 0; font-weight: 500; word-break: break-word; }
+.profile__data h3 { font-size: 1rem; margin: 1.5rem 0 0.6rem; }
+.profile__genres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.profile__orders-head { display: flex; justify-content: space-between; align-items: baseline; }
+.profile__orders-head span { color: var(--ink-muted); font-size: 0.9rem; }
+.profile__orders-list { display: grid; gap: 0.9rem; }
+@media (max-width: 900px) { .profile__grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .profile__stats { grid-template-columns: 1fr; } }

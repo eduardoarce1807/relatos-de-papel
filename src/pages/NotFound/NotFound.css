@@ -1,0 +1,7 @@
+.not-found { text-align: center; padding: 5rem 0; }
+.not-found__code {
+  display: block; font-family: var(--font-display); font-size: clamp(6rem, 18vw, 11rem); font-weight: 700; line-height: 1;
+  background: linear-gradient(135deg, var(--wine), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.not-found p { color: var(--ink-soft); }
+.not-found__actions { display: flex; justify-content: center; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }

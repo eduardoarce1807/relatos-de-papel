@@ -1,0 +1,34 @@
+.checkout__steps { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1.25rem; flex-wrap: wrap; counter-reset: step; }
+.checkout__steps li {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.9rem; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 600; background: var(--paper-dark); color: var(--ink-muted);
+}
+.checkout__steps li.done { background: #e1f0e6; color: var(--success); }
+.checkout__steps li.current { background: var(--wine); color: #fff; }
+.checkout__grid { display: grid; grid-template-columns: 1fr 360px; gap: 2rem; align-items: start; }
+.checkout__left { display: grid; gap: 1.5rem; }
+.checkout__section { padding: 1.5rem; }
+.checkout__section h2 { font-size: 1.3rem; }
+.checkout__section h2 span { color: var(--ink-muted); font-weight: 400; }
+.checkout__items { list-style: none; margin: 0; padding: 0; }
+.checkout__continue { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 1rem; font-size: 0.9rem; }
+.checkout__address { display: flex; gap: 1rem; padding: 1rem; border-radius: var(--radius-sm); background: var(--paper); border: 1px dashed var(--border); }
+.checkout__address p { margin: 0.15rem 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+.checkout__payments { display: grid; gap: 0.75rem; }
+/* Radio personalizados: se oculta el input nativo y se dibuja uno propio */
+.payment-option { display: flex; align-items: center; gap: 0.9rem; padding: 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.payment-option input { position: absolute; opacity: 0; pointer-events: none; }
+.payment-option small { display: block; color: var(--ink-muted); }
+.payment-option__radio { width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--ink-muted); transition: all 0.2s; }
+.payment-option--selected { border-color: var(--wine); background: var(--wine-light); }
+.payment-option--selected .payment-option__radio { border-color: var(--wine); box-shadow: inset 0 0 0 4px #fff; background: var(--wine); }
+.payment-option:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.checkout__secure { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--ink-muted); margin: 1rem 0 0; }
+.checkout__summary { position: sticky; top: calc(var(--header-h) + 1.5rem); padding: 1.5rem; display: grid; gap: 0.75rem; }
+.checkout__summary h2 { margin: 0 0 0.5rem; }
+.checkout__row { display: flex; justify-content: space-between; color: var(--ink-soft); font-size: 0.95rem; }
+.checkout__row--total { padding-top: 0.75rem; border-top: 2px solid var(--ink); font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--ink); }
+.checkout__terms { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; color: var(--ink-soft); margin: 0.5rem 0; }
+.checkout__terms input { margin-top: 0.25rem; accent-color: var(--wine); }
+.checkout__hint { text-align: center; color: var(--ink-muted); }
+@media (max-width: 900px) { .checkout__grid { grid-template-columns: 1fr; } .checkout__summary { position: static; } }

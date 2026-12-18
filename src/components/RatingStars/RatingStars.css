@@ -1,0 +1,12 @@
+.rating { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--ink-soft); }
+/* Truco CSS: texto con gradiente recortado (background-clip: text) para rellenar parcialmente */
+.rating__stars {
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--gold) var(--rating), #d9ccb4 var(--rating));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rating__value { font-weight: 600; color: var(--ink); }
+.rating__count { color: var(--ink-muted); }
+.rating--lg { font-size: 1.1rem; }

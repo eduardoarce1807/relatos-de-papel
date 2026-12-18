@@ -1,0 +1,46 @@
+.login { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-top: 3rem; min-height: calc(100vh - var(--header-h) - 120px); }
+.login__aside {
+  position: relative; padding: 3rem; border-radius: var(--radius-lg); color: var(--paper); min-height: 420px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 40px),
+    linear-gradient(160deg, var(--forest), #1c3a32);
+}
+.login__quote-mark { position: absolute; top: -10px; left: 30px; font-family: var(--font-display); font-size: 12rem; line-height: 1; color: var(--gold); opacity: 0.6; }
+.login__aside blockquote { margin: 0 0 1rem; font-family: var(--font-display); font-size: 1.8rem; line-height: 1.3; }
+.login__aside cite { font-style: normal; opacity: 0.8; }
+.login__panel { padding: clamp(1.75rem, 4vw, 3rem); max-width: 480px; width: 100%; }
+.login__panel h1 { font-size: 2.2rem; }
+.login__notice { display: flex; gap: 0.5rem; align-items: center; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--gold-light); color: #6f520f; font-size: 0.9rem; }
+.login__form { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+
+/* Campos de formulario reutilizables */
+.field { display: grid; gap: 0.4rem; }
+.field label { font-weight: 600; font-size: 0.9rem; }
+.field input {
+  width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: #fff; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 4px rgba(122, 38, 49, 0.12); }
+.field--error input { border-color: var(--danger); }
+.field__error { color: var(--danger); font-size: 0.8rem; }
+.field__password { position: relative; }
+.field__password input { padding-right: 3rem; }
+.field__password button { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: var(--ink-muted); padding: 0.4rem; }
+
+.login__server-error { margin: 0; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: #f9dedc; color: var(--danger); font-size: 0.9rem; animation: shake 0.4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+
+.btn-spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.login__demo { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px dashed var(--border); font-size: 0.85rem; color: var(--ink-soft); }
+.login__demo p { margin: 0 0 0.6rem; }
+.login__demo-user {
+  display: block; width: 100%; text-align: left; margin-bottom: 0.5rem; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--paper); color: var(--ink); font-size: 0.85rem; transition: border-color 0.2s;
+}
+.login__demo-user:hover { border-color: var(--wine); }
+.login__demo-user span { display: block; color: var(--ink-muted); font-size: 0.75rem; }
+.login__back { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; font-size: 0.9rem; }
+@media (max-width: 860px) { .login { grid-template-columns: 1fr; } .login__aside { display: none; } .login__panel { margin: 0 auto; } }

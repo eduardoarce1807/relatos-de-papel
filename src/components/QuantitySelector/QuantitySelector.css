@@ -1,0 +1,13 @@
+.qty {
+  display: inline-flex; align-items: center; border: 1.5px solid var(--border);
+  border-radius: 999px; background: #fff; overflow: hidden;
+}
+.qty button {
+  border: none; background: transparent; width: 36px; height: 36px; display: grid; place-items: center;
+  color: var(--ink); transition: background 0.15s;
+}
+.qty button:hover:not(:disabled) { background: var(--paper-dark); }
+.qty button:disabled { color: var(--ink-muted); opacity: 0.5; cursor: not-allowed; }
+.qty span { min-width: 2ch; text-align: center; font-weight: 600; }
+.qty--sm button { width: 28px; height: 28px; }
+.qty--sm span { font-size: 0.85rem; }

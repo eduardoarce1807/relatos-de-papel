@@ -1,0 +1,37 @@
+/* Carrito lateral con animación de deslizamiento (transform + transición) */
+.cart-overlay {
+  position: fixed; inset: 0; z-index: 90; background: rgba(42, 33, 26, 0.45);
+  backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease);
+}
+.cart-overlay--visible { opacity: 1; pointer-events: auto; }
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
+  width: min(420px, 100vw); display: flex; flex-direction: column;
+  background: var(--paper-light);
+  transform: translateX(100%); visibility: hidden;
+  /* visibility se retrasa al cerrar para que se vea la animación de salida */
+  transition: transform 0.45s var(--ease), visibility 0s linear 0.45s;
+}
+.cart-drawer--open { transform: translateX(0); visibility: visible; box-shadow: var(--shadow-lg); transition-delay: 0s; }
+.cart-drawer__header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border);
+}
+.cart-drawer__header h2 { margin: 0; font-size: 1.5rem; }
+.cart-drawer__header span { font-size: 0.85rem; color: var(--ink-muted); }
+.cart-drawer__close {
+  border: none; background: var(--paper-dark); width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink); transition: transform 0.25s var(--ease);
+}
+.cart-drawer__close:hover { transform: rotate(90deg); }
+.cart-drawer__shipping { padding: 1rem 1.5rem 0; font-size: 0.85rem; color: var(--ink-soft); }
+.cart-drawer__shipping p { margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
+.cart-drawer__progress { height: 6px; border-radius: 999px; background: var(--paper-dark); overflow: hidden; }
+.cart-drawer__progress span {
+  display: block; height: 100%; border-radius: inherit; transition: width 0.5s var(--ease);
+  background: linear-gradient(90deg, var(--gold), var(--wine));
+}
+.cart-drawer__list { list-style: none; margin: 0; padding: 0 1.5rem; overflow-y: auto; flex: 1; }
+.cart-drawer__footer { padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--border); background: var(--paper); display: grid; gap: 0.5rem; }
+.cart-drawer__row { display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--ink-soft); }
+.cart-drawer__row--total { font-size: 1.2rem; font-weight: 700; color: var(--ink); margin: 0.25rem 0 0.75rem; font-family: var(--font-display); }

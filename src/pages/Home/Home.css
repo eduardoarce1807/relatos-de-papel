@@ -1,0 +1,40 @@
+.home { padding-top: 2rem; }
+/* Banner con estantería: los libros forman un abanico con transformaciones */
+.home__banner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--radius-lg); margin-bottom: 2.5rem;
+  background: linear-gradient(120deg, var(--paper-light), var(--gold-light));
+  border: 1px solid var(--border); overflow: hidden;
+}
+.home__banner h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0.5rem 0 0.75rem; }
+.home__banner p { margin: 0; color: var(--ink-soft); max-width: 460px; }
+.home__banner-books { display: flex; justify-content: center; align-items: flex-end; padding: 1rem 0 0; position: relative; }
+.home__banner-books::after {
+  content: ""; position: absolute; left: 5%; right: 5%; bottom: -10px; height: 14px; border-radius: 4px;
+  background: linear-gradient(#8a5a1f, #5e3d14); box-shadow: 0 8px 14px -6px rgba(0, 0, 0, 0.4);
+}
+.home__banner-book { width: 110px; margin: 0 -14px; transition: transform 0.3s var(--ease); }
+.home__banner-book:nth-child(1) { transform: rotate(-8deg) translateY(10px); }
+.home__banner-book:nth-child(2) { transform: rotate(-4deg); }
+.home__banner-book:nth-child(3) { transform: translateY(-8px); z-index: 2; width: 125px; }
+.home__banner-book:nth-child(4) { transform: rotate(4deg); }
+.home__banner-book:nth-child(5) { transform: rotate(8deg) translateY(10px); }
+.home__banner-book:hover { transform: translateY(-18px) rotate(0); z-index: 3; }
+
+.home__toolbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.75rem; }
+.home__toolbar h2 { margin: 0; font-size: 1.6rem; }
+.home__count { font-size: 0.9rem; color: var(--ink-muted); }
+.home__count--searching { color: var(--wine); }
+
+/* Rejilla responsive con auto-fill + minmax: se adapta sin media queries */
+.home__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 2.5rem 1.75rem; transition: opacity 0.2s; }
+.home__grid--dimmed { opacity: 0.5; }
+.home__more { display: flex; justify-content: center; padding: 3rem 0 1rem; }
+.home__end { text-align: center; color: var(--ink-muted); margin-top: 3rem; }
+
+@media (max-width: 860px) {
+  .home__banner { grid-template-columns: 1fr; }
+  .home__banner-book { width: 80px; }
+  .home__banner-book:nth-child(3) { width: 92px; }
+}
+@media (max-width: 480px) { .home__grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; } }

@@ -1,0 +1,15 @@
+.cart-item {
+  display: grid; grid-template-columns: 54px 1fr auto; gap: 0.9rem; align-items: start;
+  padding: 1rem 0; border-bottom: 1px dashed var(--border); animation: slideIn 0.35s var(--ease) both;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+.cart-item__info { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.cart-item__title { font-family: var(--font-display); font-weight: 600; color: var(--ink); line-height: 1.25; }
+.cart-item__author { font-size: 0.8rem; color: var(--ink-muted); }
+.cart-item__actions { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.cart-item__remove {
+  border: none; background: transparent; color: var(--ink-muted); width: 30px; height: 30px;
+  border-radius: 50%; display: grid; place-items: center; transition: background 0.15s, color 0.15s;
+}
+.cart-item__remove:hover { background: #f9dedc; color: var(--danger); }
+.cart-item__price { font-weight: 700; white-space: nowrap; }

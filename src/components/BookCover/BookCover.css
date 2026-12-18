@@ -1,0 +1,86 @@
+/* Portada de libro generada con CSS: gradientes, variables por libro, container queries y line-clamp */
+.book-cover-frame { container-type: inline-size; width: 100%; }
+.book-cover {
+  --cover-base: #7a2631;
+  --cover-light: #a8434f;
+  --cover-text: #f6e8c6;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: 4px 10px 10px 4px;
+  padding: 12% 10% 10% 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  text-align: center;
+  color: var(--cover-text);
+  background: linear-gradient(135deg, var(--cover-light) 0%, var(--cover-base) 60%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 25px -10px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  isolation: isolate;
+  /* El tamaño de letra depende del ancho de la portada, no de la pantalla */
+  font-size: clamp(4px, 7.4cqi, 30px);
+}
+/* Variantes de composición */
+.book-cover--pattern-1 {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 8px, transparent 8px 16px),
+    linear-gradient(160deg, var(--cover-base) 0%, var(--cover-light) 100%);
+}
+.book-cover--pattern-2::after {
+  content: "";
+  position: absolute;
+  inset: 8% 8% 8% 14%;
+  border: 1.5px solid color-mix(in srgb, var(--cover-text) 55%, transparent);
+  border-radius: 3px;
+  z-index: -1;
+}
+/* Lomo con sombra para dar volumen */
+.book-cover__spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.15));
+}
+.book-cover__category {
+  position: absolute;
+  top: 6%;
+  left: 16%;
+  right: 8%;
+  font-size: 0.55em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-cover__ornament { font-size: 1.4em; color: var(--gold); line-height: 1; }
+.book-cover__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05em;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-wrap: balance;
+}
+.book-cover__author {
+  font-size: 0.68em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  position: absolute;
+  bottom: 7%;
+  left: 16%;
+  right: 8%;
+}
+/* Portadas muy pequeñas (miniaturas del carrito): solo título y adorno */
+@container (max-width: 100px) {
+  .book-cover__category, .book-cover__author { display: none; }
+  .book-cover { border-radius: 2px 5px 5px 2px; }
+}
